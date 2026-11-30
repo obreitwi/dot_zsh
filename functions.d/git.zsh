@@ -244,6 +244,14 @@ git-remove-if-merged()  {
 }
 alias grim=git-remove-if-merged
 
+git-squash-merged-changes()  {
+    local main_branch=$(git-origin-name)
+    git fetch origin
+    git reset --soft "$(git merge-base HEAD "origin/${main_branch}")"
+    git commit -m "NOTE: These changes should be fully merged in ${main_branch}."
+}
+alias gsmc=git-squash-merged-changes
+
 # fuzzy match on current branch names in worktree and cd into it
 git-cd-worktree() { # <path to repo>
     local repo
